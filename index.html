@@ -1,132 +1,1170 @@
+
+
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 家教助理</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好餅到｜AI 智慧家教推薦</title>
 
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #eef2ff;
-  margin: 0;
-  padding: 30px;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+
+:root {
+  --primary:#6558F5;
+  --primary-light:#F0EEFF;
+  --dark:#20213A;
+  --muted:#85869B;
+  --bg:#F7F8FC;
+  --white:#FFFFFF;
+  --border:#EAEBF3;
+  --green:#19B88A;
+  --shadow:0 8px 30px rgba(40,40,90,.05);
 }
 
-.container {
-  max-width: 600px;
-  margin: auto;
-  background: white;
-  padding: 25px;
-  border-radius: 20px;
-  box-shadow: 0 5px 20px #ddd;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter,"Noto Sans TC",sans-serif;
+  background:var(--bg);
+  color:var(--dark);
 }
 
-h1 {
-  text-align: center;
-  color: #4f46e5;
+button,input,select,textarea{
+  font:inherit;
 }
 
-#chat {
-  height: 350px;
-  overflow-y: auto;
-  border: 1px solid #ddd;
-  padding: 15px;
-  border-radius: 12px;
-  margin-bottom: 15px;
+button{
+  cursor:pointer;
+  border:0;
 }
 
-input {
-  width: 70%;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
+.app{
+  display:flex;
+  min-height:100vh;
 }
 
-button {
-  padding: 12px;
-  background: #4f46e5;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
+/* Sidebar */
+
+.sidebar{
+  width:245px;
+  background:white;
+  border-right:1px solid var(--border);
+  padding:28px 18px;
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:0;
+  z-index:10;
 }
 
-.message {
-  margin: 12px 0;
-  padding: 12px;
-  border-radius: 10px;
+.logo{
+  font-size:23px;
+  font-weight:900;
+  color:var(--primary);
+  padding:0 12px 35px;
 }
 
-.user {
-  background: #dbeafe;
+.logo span{color:#FF9B70}
+
+.nav-label{
+  font-size:11px;
+  color:#A3A4B7;
+  font-weight:700;
+  padding:15px 12px 10px;
+  letter-spacing:1px;
 }
 
-.ai {
-  background: #f3e8ff;
+.nav-item{
+  padding:13px 14px;
+  border-radius:12px;
+  margin:5px 0;
+  color:#77788F;
+  font-size:14px;
+  font-weight:600;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  transition:.2s;
+}
+
+.nav-item:hover,.nav-item.active{
+  background:var(--primary-light);
+  color:var(--primary);
+}
+
+.sidebar-bottom{
+  position:absolute;
+  bottom:25px;
+  left:18px;
+  right:18px;
+  background:#F5F3FF;
+  padding:18px;
+  border-radius:15px;
+}
+
+.sidebar-bottom p{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.sidebar-bottom button{
+  width:100%;
+  padding:10px;
+  background:var(--primary);
+  color:white;
+  border-radius:10px;
+}
+
+/* Main */
+
+.main{
+  margin-left:245px;
+  width:calc(100% - 245px);
+  padding:30px 38px;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+  gap:20px;
+}
+
+.search{
+  background:white;
+  border:1px solid var(--border);
+  padding:12px 17px;
+  border-radius:12px;
+  width:330px;
+  outline:none;
+}
+
+.user{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:700;
+  font-size:14px;
+}
+
+.avatar{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  background:#EEE9FF;
+  border-radius:50%;
+  font-size:22px;
+}
+
+h1{
+  font-size:28px;
+  margin:0 0 8px;
+}
+
+.subtitle{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:25px;
+}
+
+/* Hero */
+
+.hero{
+  background:linear-gradient(120deg,#6558F5,#8E7BFF);
+  border-radius:22px;
+  padding:30px;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+  margin-bottom:25px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero h2{
+  font-size:25px;
+  margin:0 0 12px;
+}
+
+.hero p{
+  opacity:.85;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.hero button{
+  background:white;
+  color:var(--primary);
+  padding:13px 20px;
+  border-radius:12px;
+  font-weight:700;
+}
+
+.hero-art{
+  font-size:85px;
+  opacity:.9;
+}
+
+/* Stats */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-bottom:28px;
+}
+
+.stat{
+  background:white;
+  padding:22px;
+  border-radius:18px;
+  box-shadow:var(--shadow);
+}
+
+.stat-icon{
+  font-size:25px;
+  margin-bottom:15px;
+}
+
+.stat-value{
+  font-size:27px;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.stat-label{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* Layout */
+
+.section{
+  margin-bottom:30px;
+}
+
+.section-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+  gap:15px;
+}
+
+.section-header h2{
+  font-size:20px;
+  margin:0;
+}
+
+.section-header span{
+  color:var(--primary);
+  font-size:13px;
+  font-weight:700;
+}
+
+/* Recommendation */
+
+.recommend-box{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+}
+
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:9px;
+}
+
+.field input,.field select,.field textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  background:#FAFAFD;
+  border-radius:11px;
+  outline:none;
+}
+
+.field input:focus,.field select:focus{
+  border-color:var(--primary);
+}
+
+.field.full{
+  grid-column:1/-1;
+}
+
+.primary-btn{
+  background:var(--primary);
+  color:white;
+  padding:13px 22px;
+  border-radius:11px;
+  font-weight:700;
+  margin-top:18px;
+}
+
+.primary-btn:hover{
+  background:#5144DF;
+}
+
+.filter-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.filter-row select{
+  border:1px solid var(--border);
+  background:white;
+  border-radius:10px;
+  padding:10px 14px;
+  color:#555;
+}
+
+/* Teachers */
+
+.teacher-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.teacher-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:var(--shadow);
+  transition:.2s;
+}
+
+.teacher-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 15px 35px rgba(60,50,120,.1);
+}
+
+.teacher-top{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-bottom:16px;
+}
+
+.teacher-avatar{
+  width:62px;
+  height:62px;
+  border-radius:17px;
+  display:grid;
+  place-items:center;
+  font-size:34px;
+  background:#F1EEFF;
+}
+
+.teacher-name{
+  font-size:16px;
+  font-weight:800;
+  margin-bottom:5px;
+}
+
+.teacher-title{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.tag{
+  display:inline-block;
+  background:#F1EEFF;
+  color:var(--primary);
+  padding:6px 9px;
+  border-radius:7px;
+  font-size:11px;
+  margin:3px 3px 3px 0;
+  font-weight:700;
+}
+
+.teacher-desc{
+  color:#77788F;
+  font-size:13px;
+  line-height:1.8;
+  min-height:46px;
+  margin:13px 0;
+}
+
+.teacher-meta{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:#77788F;
+  padding:14px 0;
+  border-top:1px solid var(--border);
+}
+
+.price{
+  font-size:19px;
+  font-weight:800;
+  color:var(--dark);
+}
+
+.price small{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:400;
+}
+
+.card-actions{
+  display:flex;
+  gap:8px;
+}
+
+.book-btn{
+  flex:1;
+  padding:11px;
+  border-radius:10px;
+  background:var(--primary);
+  color:white;
+  font-weight:700;
+}
+
+.favorite-btn{
+  background:#F5F5FA;
+  border-radius:10px;
+  padding:10px 13px;
+  font-size:18px;
+}
+
+.score{
+  background:#E8FBF4;
+  color:#149B72;
+  border-radius:8px;
+  padding:5px 8px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.empty{
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+}
+
+/* Assistant */
+
+.assistant{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:23px;
+  box-shadow:var(--shadow);
+}
+
+.chat-window{
+  background:#F8F8FC;
+  padding:15px;
+  border-radius:13px;
+  min-height:150px;
+  max-height:300px;
+  overflow:auto;
+  margin-bottom:15px;
+}
+
+.chat-msg{
+  margin:10px 0;
+  line-height:1.7;
+  font-size:13px;
+  padding:12px;
+  border-radius:12px;
+}
+
+.chat-ai{
+  background:#ECE9FF;
+  color:#5144DF;
+}
+
+.chat-user{
+  background:#E2F5EF;
+  color:#087B58;
+  text-align:right;
+}
+
+.chat-input{
+  display:flex;
+  gap:10px;
+}
+
+.chat-input input{
+  flex:1;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:11px;
+}
+
+.chat-input button{
+  background:var(--primary);
+  color:white;
+  padding:0 20px;
+  border-radius:11px;
+}
+
+/* Footer */
+
+.footer{
+  text-align:center;
+  color:#A1A2B4;
+  font-size:12px;
+  padding:25px;
+}
+
+/* Responsive */
+
+@media(max-width:1100px){
+  .teacher-grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:750px){
+  .sidebar{display:none}
+  .main{margin-left:0;width:100%;padding:20px}
+  .topbar{flex-wrap:wrap}
+  .search{width:100%}
+  .teacher-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .hero-art{display:none}
 }
 </style>
 </head>
 
 <body>
-<div class="container">
-<h1>🎓 AI 家教助理</h1>
-<p>你好！我是你的智慧家教推薦助理。</p>
+<div class="app">
 
-<div id="chat">
-  <div class="message ai">
-    AI：請告訴我你想學的科目、需求與預算。
+<aside class="sidebar">
+  <div class="logo">好餅到<span> ✦</span></div>
+
+  <div class="nav-label">MAIN MENU</div>
+  <div class="nav-item active">🏠　首頁總覽</div>
+  <div class="nav-item" onclick="scrollToSection('recommend')">✨　AI 智慧推薦</div>
+  <div class="nav-item" onclick="scrollToSection('teachers')">👨‍🏫　探索教師</div>
+  <div class="nav-item" onclick="scrollToSection('assistant')">🤖　AI 學習助理</div>
+  <div class="nav-item" onclick="showFavorites()">💜　我的收藏</div>
+
+  <div class="nav-label">PLATFORM</div>
+  <div class="nav-item" onclick="showAbout()">ℹ️　平台介紹</div>
+
+  <div class="sidebar-bottom">
+    <div style="font-size:25px">🎓</div>
+    <b>找到適合你的老師</b>
+    <p>透過智慧推薦，讓學習更加有效率。</p>
+    <button onclick="scrollToSection('recommend')">開始推薦 →</button>
   </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <input class="search" id="searchInput"
+    placeholder="🔍 搜尋教師、科目、專長..."
+    oninput="renderTeachers()">
+
+  <div class="user">
+    <div class="avatar">🧑‍🎓</div>
+    <div>
+      <div>學生使用者</div>
+      <div style="font-size:11px;color:#888">Student Account</div>
+    </div>
+  </div>
+</header>
+
+<h1>早安，學習者 👋</h1>
+<div class="subtitle">
+  歡迎來到好餅到 AI 家教推薦平台，找到最適合你的學習夥伴。
 </div>
 
-<input id="input" placeholder="例如：我想學 Python，預算 600 元">
-<button onclick="send()">送出</button>
+<section class="hero">
+  <div>
+    <div style="font-size:12px;letter-spacing:2px;font-weight:700">
+      AI SMART MATCHING
+    </div>
+    <h2>讓 AI 幫你找到<br>最適合的家教老師</h2>
+    <p>依照你的學習目標、科目與預算，<br>
+       智慧分析並推薦合適的教師。</p>
+    <button onclick="scrollToSection('recommend')">
+      ✨ 開始智慧推薦
+    </button>
+  </div>
+  <div class="hero-art">🎓</div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <div class="stat-icon">👨‍🏫</div>
+    <div class="stat-value" id="teacherCount">12</div>
+    <div class="stat-label">平台虛擬教師</div>
+  </div>
+  <div class="stat">
+    <div class="stat-icon">✨</div>
+    <div class="stat-value">AI</div>
+    <div class="stat-label">智慧推薦系統</div>
+  </div>
+  <div class="stat">
+    <div class="stat-icon">📚</div>
+    <div class="stat-value">5</div>
+    <div class="stat-label">熱門學習科目</div>
+  </div>
+  <div class="stat">
+    <div class="stat-icon">💜</div>
+    <div class="stat-value" id="favoriteCount">0</div>
+    <div class="stat-label">我的收藏教師</div>
+  </div>
+</section>
+
+<section class="section" id="recommend">
+  <div class="section-header">
+    <h2>✨ AI 智慧家教推薦</h2>
+    <span>SMART MATCHING</span>
+  </div>
+
+  <div class="recommend-box">
+    <div class="form-grid">
+
+      <div class="field">
+        <label>想學習的科目</label>
+        <select id="subject">
+          <option value="程式設計">程式設計</option>
+          <option value="數學">數學</option>
+          <option value="英文">英文</option>
+          <option value="國文">國文</option>
+          <option value="理化">理化</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>每小時預算（NT$）</label>
+        <select id="budget">
+          <option value="500">500 元以下</option>
+          <option value="600" selected>600 元以下</option>
+          <option value="800">800 元以下</option>
+          <option value="1000">1000 元以下</option>
+          <option value="1500">不限預算（1500 元以下）</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label>你的學習需求</label>
+        <input id="goal"
+          placeholder="例如：想學 Python、製作網站、加強演算法">
+      </div>
+
+    </div>
+
+    <button class="primary-btn" onclick="recommendTeachers()">
+      ✨ AI 分析並推薦教師
+    </button>
+
+    <div id="recommendMessage"
+      style="margin-top:15px;font-size:13px;color:#777"></div>
+  </div>
+</section>
+
+<section class="section" id="teachers">
+  <div class="section-header">
+    <h2 id="teacherTitle">為你推薦的教師</h2>
+    <div class="filter-row">
+      <select id="subjectFilter" onchange="renderTeachers()">
+        <option value="全部">全部科目</option>
+        <option value="程式設計">程式設計</option>
+        <option value="數學">數學</option>
+        <option value="英文">英文</option>
+        <option value="國文">國文</option>
+        <option value="理化">理化</option>
+      </select>
+      <select id="ratingFilter" onchange="renderTeachers()">
+        <option value="0">全部評分</option>
+        <option value="4.8">4.8 星以上</option>
+        <option value="4.9">4.9 星以上</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="teacher-grid" id="teacherGrid"></div>
+</section>
+
+<section class="section" id="assistant">
+  <div class="section-header">
+    <h2>🤖 AI 學習助理</h2>
+    <span>VIRTUAL ASSISTANT</span>
+  </div>
+
+  <div class="assistant">
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-msg chat-ai">
+        🤖 AI 助理：你好！我是好餅到學習助理。
+        你可以詢問科目推薦、預算或學習方向。
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <input id="chatInput"
+        placeholder="輸入你的問題..."
+        onkeydown="if(event.key==='Enter')sendMessage()">
+      <button onclick="sendMessage()">送出</button>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  好餅到 AI 家教推薦平台 © 2026<br>
+  本網站為學校專題模擬展示，教師、評分及預約資料皆為虛擬資料。
+</div>
+
+</main>
 </div>
 
 <script>
-function send() {
-  let input = document.getElementById("input");
-  let text = input.value.trim();
 
-  if (!text) return;
+/* ============================
+   虛擬教師資料庫
+============================ */
 
-  let chat = document.getElementById("chat");
+const teachers = [
+{
+ id:1,name:"林冠宇",emoji:"👨🏻‍💻",
+ subject:"程式設計",title:"Python 全端工程師",
+ skills:["Python","網站","HTML","CSS","JavaScript","演算法"],
+ price:550,years:5,rating:4.9,
+ students:128,
+ desc:"專精 Python、網頁開發與程式基礎，適合初學者。",
+ color:"#EDE9FF"
+},
+{
+ id:2,name:"陳怡君",emoji:"👩🏻‍🏫",
+ subject:"數學",title:"數學專業教師",
+ skills:["數學","微積分","線性代數","統計"],
+ price:600,years:8,rating:4.9,
+ students:205,
+ desc:"擅長觀念建立、數學解題與個別化學習。",
+ color:"#FFF0E8"
+},
+{
+ id:3,name:"王子豪",emoji:"👨🏻‍🎓",
+ subject:"英文",title:"英文會話講師",
+ skills:["英文","會話","文法","單字","閱讀"],
+ price:500,years:4,rating:4.8,
+ students:96,
+ desc:"以生活化方式學習英文，提升閱讀與會話能力。",
+ color:"#E5F8EF"
+},
+{
+ id:4,name:"李欣怡",emoji:"👩🏻‍💻",
+ subject:"程式設計",title:"AI 與機器學習講師",
+ skills:["Python","AI","機器學習","資料分析"],
+ price:750,years:7,rating:5.0,
+ students:160,
+ desc:"帶領學生理解 AI、機器學習與資料分析概念。",
+ color:"#E8F2FF"
+},
+{
+ id:5,name:"張哲維",emoji:"👨🏻‍🏫",
+ subject:"理化",title:"理化專業教師",
+ skills:["理化","物理","化學","自然"],
+ price:650,years:6,rating:4.8,
+ students:113,
+ desc:"透過生活案例解釋物理與化學原理。",
+ color:"#FFF5D9"
+},
+{
+ id:6,name:"黃詩涵",emoji:"👩🏻‍🎓",
+ subject:"國文",title:"國文閱讀與寫作講師",
+ skills:["國文","作文","閱讀","文學"],
+ price:450,years:3,rating:4.9,
+ students:85,
+ desc:"強化閱讀理解、作文架構與表達能力。",
+ color:"#FCE7F3"
+},
+{
+ id:7,name:"吳承翰",emoji:"👨🏻‍💻",
+ subject:"程式設計",title:"演算法與資料結構講師",
+ skills:["Python","演算法","資料結構","C++"],
+ price:800,years:9,rating:4.9,
+ students:220,
+ desc:"深入講解資料結構、演算法與程式解題。",
+ color:"#EDE9FF"
+},
+{
+ id:8,name:"周雅婷",emoji:"👩🏻‍🏫",
+ subject:"數學",title:"高中數學講師",
+ skills:["數學","高中數學","機率","幾何"],
+ price:500,years:5,rating:4.8,
+ students:142,
+ desc:"以清晰步驟建立數學解題能力。",
+ color:"#FFF0E8"
+},
+{
+ id:9,name:"許博文",emoji:"👨🏻‍🎓",
+ subject:"英文",title:"英文檢定講師",
+ skills:["英文","TOEIC","文法","閱讀"],
+ price:700,years:7,rating:4.9,
+ students:176,
+ desc:"協助學生提升英文閱讀與檢定能力。",
+ color:"#E5F8EF"
+},
+{
+ id:10,name:"蔡佳玲",emoji:"👩🏻‍💻",
+ subject:"程式設計",title:"網頁設計講師",
+ skills:["HTML","CSS","JavaScript","網站","UI設計"],
+ price:600,years:6,rating:4.9,
+ students:135,
+ desc:"從零開始學習網頁製作與 UI 介面設計。",
+ color:"#E8F2FF"
+},
+{
+ id:11,name:"林柏廷",emoji:"👨🏻‍🏫",
+ subject:"理化",title:"物理學習講師",
+ skills:["物理","理化","力學","電學"],
+ price:800,years:10,rating:5.0,
+ students:250,
+ desc:"透過實例理解物理公式與應用。",
+ color:"#FFF5D9"
+},
+{
+ id:12,name:"郭心妤",emoji:"👩🏻‍🎓",
+ subject:"國文",title:"國文與文學講師",
+ skills:["國文","文學","作文","古文"],
+ price:550,years:5,rating:4.8,
+ students:108,
+ desc:"培養文學理解與文字表達能力。",
+ color:"#FCE7F3"
+}
+];
 
-  chat.innerHTML +=
-    `<div class="message user">你：${escapeHTML(text)}</div>`;
+/* ============================
+   推薦演算法
+============================ */
 
-  let answer = "";
+let recommended = [];
+let favorites = new Set();
+let favoriteOnly = false;
 
-  if (text.includes("Python") || text.includes("程式")) {
-    answer = "我推薦你選擇程式設計家教！可以學習 Python、演算法與網站製作。";
-  } else if (text.includes("英文")) {
-    answer = "我推薦英文家教，可以依照你的需求學習文法、會話與單字。";
-  } else if (text.includes("數學")) {
-    answer = "我推薦數學家教，可以加強基礎觀念與解題技巧。";
-  } else if (text.includes("預算")) {
-    answer = "請告訴我你的預算金額，我可以幫你進行家教預算篩選。";
-  } else {
-    answer = "我了解你的需求！請再告訴我想學的科目，例如數學、英文或程式設計。";
+function calculateScore(t,subject,goal,budget){
+
+  // 1. 科目符合度：40%
+  let subjectScore =
+    t.subject === subject ? 100 : 0;
+
+  // 2. 學習需求符合度：25%
+  let goalWords = goal.toLowerCase()
+    .split(/[\s，。、！!？?]+/)
+    .filter(Boolean);
+
+  let matchCount = 0;
+
+  goalWords.forEach(word=>{
+    if(t.skills.some(skill=>
+      skill.toLowerCase().includes(word) ||
+      word.includes(skill.toLowerCase())
+    )){
+      matchCount++;
+    }
+  });
+
+  let skillScore = goalWords.length
+    ? Math.min(100,matchCount/goalWords.length*100)
+    : 60;
+
+  // 3. 預算符合度：20%
+  let budgetScore = t.price <= budget
+    ? 100
+    : Math.max(0,100-(t.price-budget)/budget*100);
+
+  // 4. 教師經驗：10%
+  let experienceScore =
+    Math.min(100,t.years*10);
+
+  // 5. 評分：5%
+  let ratingScore =
+    t.rating/5*100;
+
+  let total =
+    subjectScore*.40 +
+    skillScore*.25 +
+    budgetScore*.20 +
+    experienceScore*.10 +
+    ratingScore*.05;
+
+  return Math.round(total);
+}
+
+function recommendTeachers(){
+
+  let subject =
+    document.getElementById("subject").value;
+
+  let budget =
+    Number(document.getElementById("budget").value);
+
+  let goal =
+    document.getElementById("goal").value.trim();
+
+  recommended = teachers
+    .filter(t=>t.subject===subject && t.price<=budget)
+    .map(t=>({
+      ...t,
+      matchScore:calculateScore(t,subject,goal,budget)
+    }))
+    .sort((a,b)=>b.matchScore-a.matchScore);
+
+  favoriteOnly=false;
+
+  document.getElementById("subjectFilter").value="全部";
+  document.getElementById("ratingFilter").value="0";
+  document.getElementById("searchInput").value="";
+
+  document.getElementById("teacherTitle").textContent=
+    "✨ AI 分析後推薦的教師";
+
+  document.getElementById("recommendMessage").textContent=
+    `AI 模擬分析完成！找到 ${recommended.length} 位符合科目與預算的教師，已依推薦分數排序。`;
+
+  renderTeachers();
+  scrollToSection("teachers");
+}
+
+/* ============================
+   教師卡片
+============================ */
+
+function renderTeachers(){
+
+  let subjectFilter =
+    document.getElementById("subjectFilter").value;
+
+  let ratingFilter =
+    Number(document.getElementById("ratingFilter").value);
+
+  let search =
+    document.getElementById("searchInput").value.toLowerCase();
+
+  let list = recommended.length
+    ? recommended
+    : teachers.map(t=>({...t,matchScore:0}));
+
+  list = list.filter(t=>{
+
+    let subjectMatch =
+      subjectFilter==="全部" || t.subject===subjectFilter;
+
+    let ratingMatch =
+      t.rating>=ratingFilter;
+
+    let searchMatch =
+      (t.name+t.subject+t.title+t.skills.join(""))
+      .toLowerCase().includes(search);
+
+    let favoriteMatch =
+      !favoriteOnly || favorites.has(t.id);
+
+    return subjectMatch && ratingMatch &&
+      searchMatch && favoriteMatch;
+  });
+
+  let grid = document.getElementById("teacherGrid");
+
+  if(!list.length){
+    grid.innerHTML=
+      '<div class="empty" style="grid-column:1/-1">沒有找到符合條件的教師，請調整預算或篩選條件。</div>';
+    return;
   }
 
-  chat.innerHTML +=
-    `<div class="message ai">AI 助理：${answer}</div>`;
+  grid.innerHTML=list.map(t=>`
 
-  input.value = "";
-  chat.scrollTop = chat.scrollHeight;
+    <div class="teacher-card">
+
+      <div class="teacher-top">
+        <div class="teacher-avatar"
+          style="background:${t.color}">
+          ${t.emoji}
+        </div>
+
+        <div style="flex:1">
+          <div class="teacher-name">${t.name}</div>
+          <div class="teacher-title">${t.title}</div>
+          <div style="margin-top:5px;color:#F5A623;font-size:12px">
+            ★ ${t.rating}
+            <span style="color:#888">(${t.students} 位學生)</span>
+          </div>
+        </div>
+
+        ${t.matchScore>0
+          ? `<span class="score">${t.matchScore}%</span>`
+          : ""}
+      </div>
+
+      <div>
+        ${t.skills.slice(0,4).map(s=>
+          `<span class="tag">${s}</span>`
+        ).join("")}
+      </div>
+
+      <div class="teacher-desc">${t.desc}</div>
+
+      <div class="teacher-meta">
+        <span>🎓 ${t.years} 年經驗</span>
+        <span>📚 ${t.subject}</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+        <div class="price">
+          NT$ ${t.price}
+          <small>/ 小時</small>
+        </div>
+        <span style="font-size:11px;color:#888">
+          ${t.matchScore>0?"AI 模擬推薦":"虛擬教師"}
+        </span>
+      </div>
+
+      <div class="card-actions">
+        <button class="book-btn"
+          onclick="bookTeacher(${t.id})">
+          預約體驗
+        </button>
+
+        <button class="favorite-btn"
+          onclick="toggleFavorite(${t.id})">
+          ${favorites.has(t.id)?"💜":"♡"}
+        </button>
+      </div>
+
+    </div>
+
+  `).join("");
 }
 
-function escapeHTML(text) {
-  return text.replace(/[&<>"']/g, function(c) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[c];
+/* ============================
+   收藏與模擬預約
+============================ */
+
+function toggleFavorite(id){
+
+  if(favorites.has(id)){
+    favorites.delete(id);
+  }else{
+    favorites.add(id);
+  }
+
+  document.getElementById("favoriteCount").textContent=
+    favorites.size;
+
+  renderTeachers();
+}
+
+function showFavorites(){
+
+  favoriteOnly=true;
+  recommended=[];
+  document.getElementById("teacherFilter");
+  document.getElementById("teacherTitle").textContent=
+    "💜 我的收藏教師";
+
+  renderTeachers();
+  scrollToSection("teachers");
+}
+
+function bookTeacher(id){
+
+  let t=teachers.find(x=>x.id===id);
+
+  alert(
+    `🎉 模擬預約成功！\n\n`+
+    `教師：${t.name}\n`+
+    `科目：${t.subject}\n`+
+    `時薪：NT$ ${t.price}\n\n`+
+    `這是專題展示用的虛擬預約，並未建立真實訂單。`
+  );
+}
+
+/* ============================
+   模擬 AI 助理
+============================ */
+
+function sendMessage(){
+
+  let input=document.getElementById("chatInput");
+  let text=input.value.trim();
+
+  if(!text)return;
+
+  let chat=document.getElementById("chatWindow");
+
+  let userMsg=document.createElement("div");
+  userMsg.className="chat-msg chat-user";
+  userMsg.textContent="你："+text;
+  chat.appendChild(userMsg);
+
+  let answer="你可以告訴我想學的科目與預算，我會協助你尋找合適的虛擬教師。";
+
+  if(text.includes("Python")||text.includes("程式")){
+    answer="💻 我推薦程式設計科目！你可以選擇林冠宇（Python 基礎）、李欣怡（AI 機器學習）或吳承翰（演算法）。你可以使用上方的 AI 推薦功能進一步排序。";
+  }
+  else if(text.includes("數學")){
+    answer="📐 我推薦數學科目！陳怡君老師擅長數學觀念建立，周雅婷老師擅長高中數學。";
+  }
+  else if(text.includes("英文")){
+    answer="🌎 我推薦英文科目！王子豪老師適合會話與文法，許博文老師適合 TOEIC 與閱讀。";
+  }
+  else if(text.includes("預算")){
+    answer="💰 平台虛擬教師時薪約 NT$450～800。你可以在 AI 推薦區設定預算，系統會模擬篩選教師。";
+  }
+  else if(text.includes("推薦")){
+    answer="✨ 請使用「AI 智慧家教推薦」區域，設定科目、預算與需求，系統會計算模擬推薦分數並排序。";
+  }
+  else if(text.includes("你好")){
+    answer="你好！🎓 我是好餅到 AI 學習助理。你今天想學什麼科目呢？";
+  }
+
+  let aiMsg=document.createElement("div");
+  aiMsg.className="chat-msg chat-ai";
+  aiMsg.textContent="🤖 AI 助理："+answer;
+  chat.appendChild(aiMsg);
+
+  input.value="";
+  chat.scrollTop=chat.scrollHeight;
+}
+
+function showAbout(){
+  alert(
+    "好餅到 AI 家教推薦平台\n\n"+
+    "本平台為學校專題模擬系統。\n"+
+    "使用加權推薦演算法分析科目、需求、預算、經驗與評分。\n"+
+    "教師資料、評價與預約均為虛擬資料。"
+  );
+}
+
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({
+    behavior:"smooth"
   });
 }
+
+/* 初始化 */
+
+document.getElementById("teacherCount").textContent=
+  teachers.length;
+
+renderTeachers();
+
 </script>
 </body>
 </html>
